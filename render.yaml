@@ -18,7 +18,6 @@ services:
     name: alfred-web
     runtime: static
     rootDir: frontend/web
-    plan: free
     buildCommand: npm ci && npm run build
     staticPublishPath: out
     envVars:
