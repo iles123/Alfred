@@ -1,0 +1,43 @@
+{
+  "name": "alfred",
+  "version": "0.1.0",
+  "description": "Alfred desktop assistant",
+  "author": "Your Name",
+  "main": "main.js",
+  "scripts": {
+    "dev": "electron . --dev",
+    "start": "electron .",
+    "pack": "npm --prefix ../frontend/web run build && node copyweb.js && electron-builder"
+  },
+  "build": {
+    "appId": "com.yourname.alfred",
+    "productName": "Alfred",
+    "files": [
+      "main.js",
+      "preload.js",
+      "wakeword.js",
+      "app/**",
+      "icon.png"
+    ],
+    "win": {
+      "target": "nsis"
+    },
+    "mac": {
+      "target": "dmg",
+      "extendInfo": {
+        "NSMicrophoneUsageDescription": "Alfred listens after you activate him."
+      }
+    },
+    "linux": {
+      "target": "AppImage"
+    }
+  },
+  "dependencies": {
+    "@picovoice/porcupine-node": "^4.0.2",
+    "@picovoice/pvrecorder-node": "^1.2.9"
+  },
+  "devDependencies": {
+    "electron": "^45.6.2",
+    "electron-builder": "^26.18.0"
+  }
+}

@@ -1,0 +1,28 @@
+services:
+  - type: web
+    name: alfred-backend
+    runtime: python
+    rootDir: backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.11.0
+      - key: GROQ_API_KEY
+        sync: false
+      - key: APP_TOKEN
+        sync: false
+
+  - type: web
+    name: alfred-web
+    runtime: static
+    rootDir: frontend/web
+    plan: free
+    buildCommand: npm ci && npm run build
+    staticPublishPath: out
+    envVars:
+      - key: NEXT_PUBLIC_API
+        sync: false
+      - key: NEXT_PUBLIC_TOKEN
+        sync: false

@@ -1,0 +1,41 @@
+# Dependencies
+node_modules/
+Desktop/node_modules/
+frontend/web/node_modules/
+
+# Next.js / static export
+.next/
+frontend/web/.next/
+out/
+frontend/web/out/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+venv/
+backend/venv/
+
+# Desktop build output / packaged app
+Desktop/app/
+Desktop/dist/
+Desktop/release/
+
+# Secrets / local env
+.env
+.env.local
+.env.*.local
+backend/.env
+frontend/web/.env.local
+
+# Runtime data
+backend/data/*.json
+
+# Logs
+*.log
+npm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
